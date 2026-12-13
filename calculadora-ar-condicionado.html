@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estimativa de Carga Térmica - Ar-condicionado</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1e40af">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Carga Térmica">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAa+ElEQVR42u1deXiU1dW/2/u+syaTlbAjAULCLhRQQBHQ+lkrltLaWqlFQGtRoVa0faxorVvRWrFqRQE3HrSfgpaiVlQKiEKBENaELSwJhJB1ksz2Lvee7487DEMSwqQd8k36zH38Y7iTd3zvPfeee87v/M65uNfED1Gy/f81kpyCpACSAki2pACSAki2pACSAki2pACSAki2pACSAki2pACSAki2pACSAki2pAD+6xvrvK+OMSIYI4QEAEBSAB28cwm2LNEUsgCQw05VRriApAA6bvb9AcuTolw9ugvBaPu+upr6kMuhiE4oA9ZJZ3/UkPQXfzuqXy83QqjstP+XTxVu2l7ldiqdbh/gzhWUxxhxgWwq+efbU3rkOCwOCCFGcZ3XuGrG594GgzHcuc6DTmYFEYwDQWvMsMweOQ7OgVHMKLY4pHvUCaOy/EGLEJw0Qy/pFkAAYLdRAITwuW0BELaIkmfAJbA1CcYIAUKCh5ULAAp3Rf1ZSBdSBBghQs8+IhLdQmUJft6alvA1mgBACE5xKW2scvkVwZgjqG8whACMscvJFEYS2TpiiTz7wZCVnqr97Ht9e+Y49h9p+OiLk6YFbWh5QrBhcoTwjKmXDeqXWl4ZWL2uvK5Bt9tYwsqAJexhG9J5z67Od58f36+XS3ZOv77XzN9sNQxBW5MBJTik80yP9voTYyaMypadP5uW++P7N5+sDNhUKhJSGSXoIYwJMgy+cO6Qfr1chik4B8sSV43KfuPpsYQg3eAtHwmGuMPGVjw3bsKobMsCzsEwRb9eroVzhxgGxyRpBbXn4DVNke7RLi9IEwAKw5RixojF4apR2SueHaepNKL0Ix9S3cp7L4wfNTjd4sAYphQrDAuAywvS0j2aaYrEtJISUQUBIEJwSOf+AEeA4OwUM4qFgBuv6T52WGa03UkwBkBP/nJYiksRAhjFkd9BCPkDPKRzQhLUQUvQnUkp9gWsFWuOEYKjj09CsBCQma41W84YIzn70Ue0AEQIXrHmmC9gUZqgXgJN7fOjxNwENo1u2VXjdLAxwzI5PzezGOOwH9Davon8U/rJr6w89NzyEreTCYGSAmivz4sUhazdcMppZ1cMbyaDC/oBkdmnFL/4zsGHX9id4lJQAvtiHSoAgrHUxZEPFz2NHTb26cYKRwsZtNEis79w8Z70VA2hi88/JRgjDFEf/gsFQAgOGTwQtFSVBnUe1LlNo7EcjPb2yMDiwM7OflqqCjEEywjBjT6TC2CMNPlMQEhRSIed2KzDZj8QtHJ7uX81Mz+/X0pNvb78g9K1G065nReJogAghCAtVV24eA9C6L4ZeXKBtzH7r/31yCOLd6enajHOvs9vfvea7ndMz81M00qONP7xjZLSsiaHvYOc546IBxCMdZN3zXJ8/NrEnExbpP+uhds++Kws1XXxKArGCGNc32A8Pm/ohWQgO5evKl2wqMjtVBC6+OxTght85vRv91ry+OhIZ2VN6Dt3bjhdHdCUjnCeSdxXOiUYY0QJjugKQpA/YM2anpuTaTMMIQBMSwCg+2cOtGs0lhgWAAII74M/v3OQUtxseQqBKMXLVx194A873U4Wy+wjhIQAu0bvnzkQEDItIQAMQ+Rk2mZNz/UHLELaGlQiCkDCZ94mQzeEt8nwByxGsQTrGSV9ezoBEKWYYMwowRj17ubskeMwTBHLoCIyePiF3UvfPyIdgsg8EoJWrDn+q2cKU1xKxAW76L4M6rx/H3ffni4ESGGEYEwpBkC5vVyMEmnsMor9wXODCobiHPMhcQ3Vmnl9U1793Zi1SyYue3LsqCHpNfW6aQFjmAs4fMKHcdggwRgJATaNDhuYFtI5jm1IAIhgpDC8YVtVtG0jP3z6VQXGSM5gjHCTbohRgzOi8WrpdZeUNnAhGMOWBdV1+siC9GVPjl27ZOKrvxuT1zfFHzDjKAMWv7XP83NT//by1Z4UFSE0clD6dyf1eOvDo4vfPniy0k8p3lJUfe9tAyKvLgARhMaPzPrrJydiHw0gBIAc9lZe22lnOLa1Hy2D8SOzmp0KAOjLLWdUhdbU612z7A/fPXjW9FxVIXJQ143LmfqLjQePNdltNC6nNIkXfKYbfN7tAz0pqmEIIUA6orOm53755qS7bx2gqWRzYVWd1yA4PEdSEGOHZ6a6FYu3byStjly058TECJmmyPRoo4ZkIITkFhQCYYwqqgLb99YyhmdN7/fFG5Pv/nF/VSGcgxBgGMKTos67faBu8HhBe/ERgBBgt9H+vdxCAGOYECytFM4hK9325Pxhny2bNKIg/Zuiaklkk5sGEOrbw9W/t1uCZR0Ld+OQzgv6pXbPtkvNhs4e3Bu2nRk60LN2ycRnHxzRNdvOOQBClGJCMGNYCOjfyx2v5R83ARCCQyF+vMJPCI5ezlIjcwFDBnj+9srV3xqaIbd5WGwcKMWjh2boBu9gMgPByLDE2GGZCKGIGUYoRgiNH5n92bJJlxekcwHSasBRfgYh+HiFPxSK24oh8cLOFIX8+Z2DgRBXFcIFRPSBtN7keumSYWv57PiR2R2PFQtAqkLkAXAuroAQQqh3NydGSAiQpufZvwfOQVVIIMT//M7BOLrKcVNBDjsrKqmfds+mDdvOUIIJxpyfM8blemn20rJz5KD0Lhk20+q4gAnGyDB49y6OYQPTpD3a3N5F54BVAMQ5SAt1c2H1tHs2FpXUx9FPjpsZKgS4HayouO4H922e/dutB481UooxRjxKI7UE8QFQl0xbQT+PYYoOOwYowYYJwwemyRBCy7eKdHAB0rQ9Wu77xWPbvn/vpp3F9W5HPFGKeDpiXIDDzlxOtmpd+f/M+efTS/ZfNBIi9e+EUVnV9Xp0MOuShnoEQK1XH3d51kVdNkpwUOd/XF7y7Vnr3/34hMPOnHYWX/ppnKEIIQAAMj2aYYpHX9wz/OZPlr5fqhsXpEdRggFg9vR+ixaMYJTUNhjS779EgCAh2NtoCIEeu2/oLTf0bhbDaaaIdEO89eHRy7/36cN/2hUM8cw0DQDijtCxS0CehUavnpmmXTe+66D+qekeVSrVC7OpsMvJHrgj/3vX9nxuWfHqdeUCwO1UhEDxYrVJQ6ApYAkON03u8dDsgvzc1BgOalAUMnlslwPZ9hMV/lqv7nQwGm97gcV39i0OCiPPPDDihqu6dc9x4JiNKCEgt6frL4+NvvXGPs+8Xvx1YbXDTu0alWb4fzRCinVD1AeMUYMzHppTcN24rtJBIVFGTqtjsWv01hv73HpjH8sSp6tD//iq4qkl+01LMBpPGcRXAFjX+Yu/HTXt2p4RiBhh1KpKEQDorAaQB53smTAqe/zIrBVrjv/pzQOlZU2pbpUxzDn8m+qeQ61X75HjfGTu4JnTclUlDPtEn0wCAKPWhcEFIECMkZ5dHXN+2C8jTbvrkW2Kk8WRcEriSxwfmueZdm1P6bjLcUbPvnTKpHkqo5LR5FnZwwVgjGdMvezLNyfff0c+wcjbaJB24sDSFW9oMi0u7rql/xdvTrrrlv7SQYn+Kfk+BGOMw5Z+MzIvJZhSLEm+nMO0a3sOzfMEglYcmdgkvvqnS6YtQmmOVi9ybFIXS/P0+Cn/gaONUg9EewxSYJxDWqr66Nwhny69Zurknk1+0x8Mg9sXfQ1GcTDEvY3GlCty1rw68Q8LRuRknkUUzqdNyPc5Wu47XR2Uln74fQRYUhhnHbSIvuqSabM4xNFlYfHzLcGm0pLSxmCI2zRqWoJgLPVPZNpqvfqeg94tRTX/2l2zv7QhpPMff6fP/TMHds2yy/0emSCJYQgB+bmpbzw9dt3Xpxe9Xrx9X22qW23DVGUUcw71jcbg/p4Fs/JvntJT/qyc3GjFItdBnVdf/PbBtz466rCxIXmeK4dnXjEia1C/VKeDRctJjo5REgzxktLG+NJMWRyZPJpKyip8T76674n5wxRGIpTN4tKGrbtqvimq3nvIe7o6ZJhcZcRuY5Tg1//38CcbT91zW94d38/V1LCCPu9gEIAQum5c14mju7y5uvSVdw/vOR24EM2h1mtkpNnm/XTgXbf0c9iZPFToeVStcI8Q8PZHx154+8Cxcl+qW230m19+U/mPryrsGu2R4xienz7u8qwxQzMG9HEzRhBCFGGE0JOv7iur8KW61Ti6AnGOCWOM/QFzypVdb762h8rIVzuqNhdWl1cGAiGLUWLTqKoQgpEAJNEiaaI0BczLC9IfmlNw/YRurZookc1RXac/9tIe0xSv/X5MhAcnv73jN1s5wO/nDe3V1dlsP0U0odwHG7dXPfPa/i1FNRFDC2EkNyoXyDB5SOdcQIpT6dPDNXZY5hUjMk1LfPT5yS++Oe10KPFN+Yh/UJ4Q3OQ3pYaVBDdNJdJ8bjWjWipiX8DiHL4zsfuC2QWD+6dGguzRoRhxtqe6Ts9K15rtv4qqQPcujrbld6Ss6dllJR+uKwcEKU6Fi9bfR+bkWBx0g4d0QQiSsOhFORyJwoqg5ByeEmOSkByzt8lwOZSZ0/re99O8DI/W6kKW2TIXOoeagWsyTwZj1OQ3//Lu4SV/PVznNWTMLpapJBif47UDuhQ5sJeEmAVw7r92PeKwMwC0YfuZNetP2VQ6NM8j9TWgsKEu+SkX5Ibicwe+3HASUn7/H2V3P7Z99bpyhRGng8WeOAb/1lg6fZ4wozikc3+QXzE889d3Flw9uktLjRQLOxEhtG1P7TOv7//n1jM2jTpslCdezl6CJmrLg6HRb2KEb57S48HZBf16u9v1C6fOBJ9bXvzXT04YhkhxKyBQYqYoJXSmvNT1Pr/pcio/ubHPr2ble9zqhdjRYX4KoCa/+crKQ29+eLS6Tnc7GcE4kesXkE6RnG1xYVoiRpY5F1BZHWpoMiWRDZK1Iv4TABkEfHdSjwdnFwzsm9KuX9h7yPvMa/v/8dVpxrDLzniiZmwn6iFsCH/AHD0088HZBVOuzAlb9zRWDCZivK7dcOq5ZcVFJfVuh6KpxOKQFMBFAGTOwdtk9OnmvHdG3u3f6xvhDZLzvYFWzdDozshTIZ0vfb/0lZWHKqoCnhQ10Y6ES+6IxWh+RBwxp4P9dGrf+bfnZaXb2u2InXW7Wm6FU2eCz79Z8u7a4+0yiqJh3UvkiF1aKEIIZNOIplJ2FlVvG4q4/qquD80ZNGSAp6XOiQZzTlcFc7LszTZBQ5OZ6lZawTCiHty+t/YPrxev31qpKdRhpxeEIsK4EOiGCOlcYiqdA4qIBuMURrYU1WzdXXP8pK/Rb1KCbRpVFUoJiuBCETBuRH76g7MLbri6WwRAbnUhn6kNPf7S3roGY+Ufx0W2gvx2waIiwxQL5w6+EIYhHWOE0KrPyp57o6T4cEOKS1EVIvF9jLFECQ1ThHRuceGwsZ45jvEjsyaMyjY6BRhHCW5oMu6+dcAT84dFOi1LHDre9K89tV/vrN5VUneyMhDUuUKJzUbl33fv4pj7kwF3TM+1qbSluo/06IZYvqr0LysPFZc2TL++93vPj2uGhs57svDFtw9cPih97k8G3H5z3zCUjVuHhnwBa8l7h5e8d7iqXve4FS4gFOKGJVSFds2yDRnguXJE1tjhmQW5qXYbjTz+2xd2/2XloQSFozFGpgnZGbZv3rvOplGLCznyaG3gD1j7jzRsKar+ZlfN3kNen9+65YberQZkmqmOTzdVLFpavLO4LtWl6gafNDbn3RYCmP9U4Yo1xxw22uizxgzL+PWcQdeM7dI2OHrspO+55SWr15W7HEp+bopEnofmeeQeig4Ly4BMSOdX/mhdVW1IUeIWl2fxrG9iWPm5KZI5HAnIAEIgQADCGDkdbPTQjNFDM+bdjiqrg41+a0Afd2SOmsULKcWU4r2HvIuWFn+6sYJSnOnREEL+ILSRIqkoJMOjFhXX/fCXm6dO7v7grIIBl6U0OxjC2LiAy3q4Xl74rZ/f0j/FpfTu7jyf3RQG/uRbUYQlAzw/N6XstF9TFR4nCcQzIsYoPlMTiixeTDBGCCOESRjTlTYMAMIE5WTZc7LCOqHVeGFNvb74rQNvfXTMFzA9bhUQsjhclLMlqZxOh4IQWvVZ+fotZ2b9IPeen+SlupVoCyqahzEkzxN5Z6myWlpZEfPhTE0ovrQUEseYsMPO9hz0rv68PBzdRohziFaX0qqTaWJywOR8BrLkJFuWWP5B6eTbv3hxxUGMkSdF5aJ9lDQhQAhIS1UtLha9XjzlZ1+uXHtc/t95VFQowswQEOaA0hbKSsaE5Wuv/rx8z0FvONiZgLwgANA08qtndtbW69dP6NY1y8YYaTvztLm6x2j91spnXivetqfW6WCZHs3iwP9d91Vqtsw07eSZwNzfbX/v4xO/vrPgyhFZzWzcNggvcsMBQqcqA59sqnh6yX5NI/G1guIrAMQotrh46LmiRUuLe3dz5uemjh2eOe3anjaNtk1DoxQfONq4aGnx39efxARneFTJDfnPX8niYFOp3Ua3FFVPu2fT9G/3emBWQZ8ojX+hB4M6/3Tjqe376vYd8h463lhTrzsdLL76J/7cUABECc7waMEQ/6qw6uSZwPD8NELaToRHTX7zxXcOLn3/SIPPlIBzfEEbAYA4cjsVAWjF349/tvn03T/uf+ct/Z12itCFuEaAETpdHXx37fHK6mB2hi3Do8n05kRP1MYY19TrNo0+MW/Yzg9vmDU9V1MvuPwlW+t/PzmxcPEejFBaiioEXKIaAVL7Z6SqpikeWFS09P0j+MK4EMbYbqP33Ja36283PHTnIIxxrVdv9XxOIAFQgv1Byx+0brmh92fLJi2YXSCjgG17DwihzTurMzwaIZhferTS4kAozkrTvtpRjRBq26ziHNJS1MfvG/rxaxNvuLp7g88MBK34sudZPCGggDVyUNrDdw+ZMDKrpXUvN2/0VpD0/EafuetAvap0HEgpBKgKKT7iPVMT6pJpawajRv8zQtAbMsCz4tkrv9xS+eyyksL9dS4HS7gsyUDQGpGftvqlqyeMzOIcBACNonJKVdNMEUmFuvtA/akzAVWlHRYwAUAKI2dqQ4X761ryU+RLRjojBD0hYPIVOatfumpEflogfkWqSRzrHN47I89ho4YppKV/HgOZYCHgaLnvvBIDgBBCmwurYywXEd+ImxCwubCq5VdVdSG5pKKxUsmpNkzhsNF7Z+TFsQZj3LIkbTbap5uzWdHCCAN5257aKTPXhxO1zyp6qZ227q5RGREdnqaqqXTbnlrpEEQnrG3bXTv1Fxv3HfZS0jzJUJZt7NPNaUvARO1giB8uayIEWxZIPrrcvGUV/vlPFd5098bi0oZrxnRBZ+0+iQ6dqgoWH2mwaRQ6VgKyVMjhE01HT/pwBHPFGCF05YisouK6b9+x/pEXdtfU65GUfyHAsoAQfLisKZiAidqaShe/dcDbaKgqkY67bvAX3jpw7R3r3/noqAD41uD0btkOACTdAjnjO/bW1nh1RSHQfrpKaxZw+yLPDU3m1l01cjWE9RKgdI86fmR2yBAvrzw06fYvl31QanGQ4IqqEm+jsfitA1r8TiwWx1oRJaUNU+dunHtrXm4vV1mF/9X3Dn9TVONxKxlpWlVtaPIVOTKJI5rgv7mwGkT7dDfGyB+0Wn4VCFqy2kbshVcwRpsLq2dMvYxEGQuE4itGZH2ysSI7Q6v16vc/XbhqXdmcH/Tr1c1ZWuZ7eeXBktIGZ/zuq2Fx3NROh3LwaOPPH/2XplLd4IyR7HSNC7AsoITk56YCnMuBlqXpd+yr1VQSowzw2YjV/0zo2qz0CULo+qu6rfqszLJABrYuLgABNo3uPlAfOls+UKZoA6D+vV2UYMsCheHMNG3H3rqtu7bKQakKccb1tiASX8VqtzGPW9VU4nGrTjuzeBhYt7goLfPJM02WLEMYHS33HT7eZNdojPFxWTbuifnD7vpR/+giudLEunlyj1ceGx0IWlygWPSzLBdxsjJwosIPgCwuZJoYxuhoud/iQoaCLQ5Ox7lBxb0SfvwTtaX1Fg0gC4GcDrbsg9LKmpCqEoKxwghG6Pk3DgRjK1TTsmhfs6dklZYfXN/rlUdHh3QuICZdJBPhn3/jAMbhkmWqSiprQss+KHU6zhXbbXVQnaluKCCkMFLr1T//utLjVhFGJUcbH31xz5ovT7pdF9/OsZRMjMhgyABPjxzH6i/KberFaVwyf2TXgfriIw3pHs0ftDZtr57/VOGJUz67jXUMmbfjiFmSI2UY3OVUQjq3OKTEb/ablQ5dvqr0gT/sjLGAn4RDGMU2jfr8pqpSm0Y77MaNjqucKwEAedypSkyDbO/shz1YDiMHpWel2/7+z1NabPvArlGFEUDIbmOMko4ksndo7Wg4ux4hhoWJEUIY1Tcav583LMbZj9ZFERmoSkwygPM/JKunI4xRIMifmD/sntvyWpLd2uaGRsvg000VsuYhSlZPbxdL19tozr11wINzCpr5bs1uaTjfS4CINxyRgc9vbdpRJbPPUDJBA8UcT3c52G03XSYEkPM5z4Tgiqpgy+BBQ5NB8HkljQlGAuC2my5zORjnkMyQaR9WbNOo00FRVBRBFi38eEPFgkU7JbElmr74+1f2rVl/Krpso3zQ6Qgf+Il5iQ9JzPtLFIXUefWdxfUEY9MCeY0Vo3jTjqrbFnytG9JNhejSxSGdz1jw9Vc7qhjFliU4B9MCgvHO4vo6ifclVVA7ZCCQqtLHX957pMynKkReY7VpR9XMX28VAPIaq2ZNU6kQMPM3WzftqGKMUIpVhRwp8z3+8l5VpSCSVxm2t/aKRstP+2/6+YZp1/WMXGWIEFKV1h0ILkBVqWGJ2x745uYpPZJXGcYH2mv0my+tOBS5zJNR3AY5lwtQGLYseOdvxyKXeSby7Cf6baoywJnuUSPX2Yb9OGjr/MAIpaWqketsE/yi+US/T1gGlptd6GzTmp+o0V4YIJSwRmfnv1EbEMI4nIAG581+UOed8UrtTiYAIcBpZ1t315ysDMjb5KWfXOc1vi6sdtpZgiucTi8AOBtMv3Phv46UNTGKGcVlp/1zHtlaWR1UE9XY76zFOtq8r8bypCijh2YSjLbvq6upD7kcSqdb/p1VAGGszRKBEAdADjtVGeGdcPY7gRXUxmFAKU51KeHbFTrn7HdiAYQtVADUyRtByZYUQFIAyZYUQFIAyZYUQFIAyZYUQFIAyZYUQFIAyZYUQFIAyZYUQFIAyZYUwH97+z8hcX9614oOyQAAAABJRU5ErkJggg==">
+<style>
+:root{--az:#1e40af;--cz:#64748b;--bd:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:#0f172a;background:#f1f5f9;font-size:15px}
+header{background:var(--az);color:#fff;padding:14px 16px}
+header h1{margin:0;font-size:19px}
+header p{margin:4px 0 0;font-size:12px;color:#bfdbfe}
+main{max-width:820px;margin:0 auto;padding:12px}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:13px;margin:14px 0 6px;color:#334155;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+label{display:block;font-size:11px;font-weight:600;color:var(--cz);text-transform:uppercase}
+input,select{width:100%;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:#fff;margin-top:3px}
+.btn{padding:10px 14px;border:0;border-radius:8px;background:var(--az);color:#fff;font-weight:600;font-size:13px;cursor:pointer}
+.btn.sec{background:#e2e8f0;color:#0f172a}
+.acoes{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;align-items:center}
+.big{font-size:30px;font-weight:800}
+.box{background:#0f172a;color:#fff;border-radius:10px;padding:12px}
+.box small{color:#a5b4fc;text-transform:uppercase;font-size:11px}
+.box div{color:#67e8f9;font-size:17px;font-weight:700;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.n{text-align:right;white-space:nowrap}
+.comp{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+@media(max-width:520px){.comp{grid-template-columns:1fr}.comp svg{margin:auto}}
+.alerta{border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
+.alerta b{display:block;margin-bottom:3px}
+.verde{background:#ecfdf5;border:1px solid #a7f3d0}.azul{background:#eff6ff;border:1px solid #bfdbfe}.amarelo{background:#fffbeb;border:1px solid #fcd34d}
+.nota{font-size:12px;color:var(--cz);margin:6px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.hide{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Estimativa de Carga Térmica</h1>
+  <p>Ar-condicionado · regra prática · funciona sem internet</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Identificação</h2>
+    <div class="grid">
+      <div><label>Local</label><input data-s="local" placeholder="Ex.: Edifício Central"></div>
+      <div><label>Ambiente</label><input data-s="ambiente" placeholder="Ex.: Sala de reuniões"></div>
+      <div><label>Uso do prédio</label>
+        <select data-s="uso">
+          <option value="coletivo">Uso coletivo (comercial, público)</option>
+          <option value="residencial">Residencial</option>
+        </select></div>
+    </div>
+    <h3>Dados</h3>
+    <div class="grid">
+      <div><label>Área (m²)</label><input type="number" inputmode="decimal" data-s="area"></div>
+      <div><label>Sol</label>
+        <select data-s="sol">
+          <option value="sem">Sem sol direto / sol da manhã</option>
+          <option value="com">Sol direto à tarde / telhado sem forro</option>
+        </select></div>
+      <div><label>Pessoas</label><input type="number" inputmode="numeric" data-s="pessoas"></div>
+      <div><label>Aparelhos (TV, PC, som)</label><input type="number" inputmode="numeric" data-s="aparelhos"></div>
+      <div><label>Pé-direito (m)</label><input type="number" inputmode="decimal" step="0.1" data-s="pd"></div>
+    </div>
+  </div>
+  <div class="card" id="resultado"></div>
+</main>
+
+<script>
+const CORES = ['#2563eb','#10b981','#f59e0b','#a855f7','#f43f5e'];
+const PADRAO = {local:'', ambiente:'', uso:'coletivo', area:20, sol:'sem', pessoas:2, aparelhos:2, pd:2.8};
+const CHAVE = 'carga-termica-rapida-v2';
+let S;
+try { S = Object.assign({}, PADRAO, JSON.parse(localStorage.getItem(CHAVE)) || {}); } catch(e) { S = {...PADRAO}; }
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(S)); } catch(e) {} };
+
+const $ = id => document.getElementById(id);
+const fmt = (n, d=0) => Number(n||0).toLocaleString('pt-BR', {minimumFractionDigits:d, maximumFractionDigits:d});
+
+function donut(vals) {
+  const t = vals.reduce((a, b) => a + b, 0) || 1, r = 40, c = 2 * Math.PI * r;
+  let off = 0;
+  return `<svg viewBox="0 0 100 100" width="150" height="150"><g transform="rotate(-90 50 50)">` +
+    vals.map((v, i) => { const l = v / t * c; const s = `<circle cx="50" cy="50" r="${r}" fill="none" stroke="${CORES[i]}" stroke-width="16" stroke-dasharray="${l} ${c - l}" stroke-dashoffset="${-off}"/>`; off += l; return s; }).join('') +
+    `</g></svg>`;
+}
+function tabComp(itens, tot) {
+  return `<table><tr><th>Parcela</th><th class="n">BTU/h</th><th class="n">%</th></tr>` +
+    itens.map(([k, v], i) => `<tr><td><span class="dot" style="background:${CORES[i]}"></span>${k}</td><td class="n">${fmt(v)}</td><td class="n">${fmt(tot ? v / tot * 100 : 0, 1)}</td></tr>`).join('') +
+    `<tr><th>Total</th><th class="n">${fmt(tot)}</th><th class="n">100</th></tr></table>`;
+}
+
+// ================= CÁLCULO =================
+function sugerir(btu, pd) {
+  if (btu <= 0) return {txt:'-', cap:0};
+  const alto = pd > 3.5;
+  if (btu <= 24000 && !alto) {
+    const m = [9000, 12000, 18000, 24000].find(x => x >= btu);
+    return {txt:`1 × Split Hi-Wall ${fmt(m)} BTU/h`, cap:m};
+  }
+  const tipo = alto ? 'Piso-teto' : 'Cassete';
+  if (btu <= 60000) {
+    const m = [18000, 24000, 30000, 36000, 48000, 60000].find(x => x >= btu);
+    return {txt:`1 × ${tipo} ${fmt(m)} BTU/h`, cap:m};
+  }
+  const n = Math.ceil(btu / 60000), m = [36000, 48000, 60000].find(x => x >= btu / n);
+  return {txt:`${n} × ${tipo} ${fmt(m)} BTU/h` + (btu > 240000 ? ' (avaliar sistema dutado ou VRF)' : ''), cap:n * m};
+}
+
+// Capacidade instalada e quanto ela fica acima da carga
+const folgaTxt = r => r.sug.cap ? `Total instalado: ${fmt(r.sug.cap)} BTU/h (${fmt(r.sug.cap - r.tot)} BTU/h ou ${fmt((r.sug.cap / r.tot - 1) * 100, 1)}% acima da carga)` : '';
+
+function calcular() {
+  const area = +S.area || 0, pd = +S.pd || 2.8;
+  const bA = area * (S.sol === 'com' ? 800 : 600);
+  const bP = Math.max(0, (+S.pessoas || 0) - 2) * 600;
+  const bE = (+S.aparelhos || 0) * 600;
+  const bH = pd > 3 ? bA * 0.05 * (pd - 3) : 0; // +5% da parcela de área por metro acima de 3,00 m (parede a mais exposta)
+  const tot = bA + bP + bE + bH; // sem margem de segurança: a folga é avaliada à parte, conforme o local
+  return {itens:[['Área',bA],['Pessoas além de 2',bP],['Aparelhos',bE],['Pé-direito acima de 3,00 m',bH]], tot, sug:sugerir(tot, pd)};
+}
+
+// PMOC: uso coletivo sempre (Lei 13.589/2018); responsável técnico a partir de 5 TR instalados
+function pmoc(cap) {
+  if (S.uso !== 'coletivo') return ['verde','Uso residencial: PMOC não exigido','A Lei 13.589/2018 se aplica a edificações de uso público e coletivo. Manter a limpeza periódica indicada pelo fabricante.'];
+  if (cap >= 60000) return ['amarelo','PMOC obrigatório, com responsável técnico',`Uso coletivo com capacidade instalada de ${fmt(cap)} BTU/h (5 TR ou mais): PMOC (Lei 13.589/2018) com responsável técnico habilitado e ART.`];
+  return ['azul','PMOC obrigatório','Uso coletivo: PMOC exigido pela Lei 13.589/2018. Abaixo de 5 TR (60.000 BTU/h) instalados, não se exige responsável técnico permanente.'];
+}
+
+const DIRETRIZES = [
+  'Elétrica (ABNT NBR 5410): circuito exclusivo para cada equipamento, disjuntor conforme o fabricante e condutor de proteção (terra).',
+  'Dreno: água de condensado conduzida por tubulação até ponto adequado; proibido gotejar em via pública ou fachada.',
+  'Manutenção: conforme ABNT NBR 13971 e PMOC.'
+];
+const CRITERIOS = [
+  'Área: 600 BTU/h por m² sem sol direto; 800 BTU/h por m² com sol direto à tarde ou telhado sem forro.',
+  'Pessoas: 600 BTU/h por pessoa além das 2 incluídas na carga por área.',
+  'Aparelhos: 600 BTU/h cada.',
+  'Pé-direito: acréscimo de 5% da parcela de área por metro acima de 3,00 m.',
+  'Sem margem de segurança: a folga é definida à parte, conforme as condições do local.'
+];
+const NOTA = 'Estimativa preliminar por regra prática. Não substitui o cálculo de carga térmica nem o projeto elaborado por profissional habilitado.';
+
+// ================= TELA =================
+const podeCompartilhar = (() => { try { return !!(navigator.canShare && navigator.canShare({files:[new File(['x'], 'a.pdf', {type:'application/pdf'})]})); } catch(e) { return false; } })();
+
+function atualizar() {
+  const r = calcular(), [cor, tit, txt] = pmoc(r.sug.cap);
+  $('resultado').innerHTML = `
+    <div class="res">
+      <div><small class="nota">Carga estimada</small><div><span class="big">${fmt(r.tot)}</span> BTU/h</div><div class="nota">${fmt(r.tot / 12000, 2)} TR</div></div>
+      <div class="box"><small>Equipamento sugerido</small><div>${r.sug.txt}</div><p style="margin:6px 0 0;font-size:12px;color:#e2e8f0">${folgaTxt(r)}</p></div>
+    </div>
+    <h3>Composição</h3>
+    <div class="comp">${donut(r.itens.map(i => i[1]))}${tabComp(r.itens, r.tot)}</div>
+    <div class="alerta ${cor}"><b>${tit}</b>${txt}</div>
+    <p class="nota">${NOTA}</p>
+    <div class="acoes">
+      ${podeCompartilhar ? '<button class="btn sec" id="share">Compartilhar PDF</button>' : ''}
+      <button class="btn" id="pdf">Baixar PDF</button>
+    </div>`;
+  salvar();
+}
+
+// ================= PDF (gerado aqui mesmo, sem bibliotecas) =================
+const W = 595, H = 842, M = 42; // A4 em pontos; margem
+
+function larg(t, sz, b) { // largura aproximada na Helvetica
+  let w = 0;
+  for (const c of String(t)) w += /[0-9]/.test(c) ? 556 : /[ .,:;il|!'\/]/.test(c) ? 278 : /[mwMW%]/.test(c) ? 860 : /[A-Z]/.test(c) ? (b ? 722 : 667) : (b ? 570 : 520);
+  return w * sz / 1000;
+}
+function quebrar(t, sz, b, max) {
+  const linhas = []; let l = '';
+  for (const p of String(t).split(' ')) { const x = l ? l + ' ' + p : p; if (larg(x, sz, b) > max && l) { linhas.push(l); l = p; } else l = x; }
+  if (l) linhas.push(l);
+  return linhas;
+}
+const winAnsi = s => String(s).replace(/•/g, '\x95').replace(/[–—]/g, '\x96').replace(/[^\x00-\xff]/g, '?').replace(/[\\()]/g, m => '\\' + m);
+const rgb = h => [1, 3, 5].map(i => (parseInt(h.substr(i, 2), 16) / 255).toFixed(3)).join(' ');
+
+function gerarPDF() {
+  const r = calcular(), hoje = new Date().toLocaleDateString('pt-BR'), ops = [];
+  const fill = h => ops.push(rgb(h) + ' rg');
+  const stroke = h => ops.push(rgb(h) + ' RG');
+  const ret = (x, y, w, h, modo = 'f') => ops.push(`${x.toFixed(1)} ${(H - y - h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re ${modo}`);
+  const linha = (x1, y1, x2, y2) => ops.push(`${x1} ${H - y1} m ${x2} ${H - y2} l S`);
+  const txt = (t, x, y, sz = 9, b = false, al = 'l') => {
+    const xx = al === 'r' ? x - larg(t, sz, b) : al === 'c' ? x - larg(t, sz, b) / 2 : x;
+    ops.push(`BT /${b ? 'F2' : 'F1'} ${sz} Tf ${xx.toFixed(1)} ${(H - y).toFixed(1)} Td (${winAnsi(t)}) Tj ET`);
+  };
+  let y;
+  const secao = t => { y += 22; fill('#1e40af'); txt(t, M, y, 10.5, true); stroke('#1e40af'); ops.push('1 w'); linha(M, y + 4, W - M, y + 4); y += 10; };
+  const pares = lista => { // grade de 2 colunas: rótulo / valor
+    lista.forEach(([k, v], i) => {
+      const x = i % 2 ? W / 2 + 6 : M;
+      if (i % 2 === 0 && i) y += 26;
+      fill('#64748b'); txt(k.toUpperCase(), x, y + 9, 7, true);
+      fill('#0f172a'); txt(v || '-', x, y + 20, 10);
+    });
+    y += 26;
+  };
+  const marcadores = (lista, sz = 8.5) => lista.forEach(t => quebrar(t, sz, false, W - 2 * M - 12).forEach((l, j) => { fill('#334155'); if (!j) txt('•', M, y + 10, sz); txt(l, M + 10, y + 10, sz); y += sz + 3.5; }));
+
+  // Cabeçalho
+  fill('#1e40af'); ret(0, 0, W, 64);
+  fill('#ffffff'); txt('Estimativa de Carga Térmica', M, 32, 18, true);
+  txt('Ar-condicionado - pré-dimensionamento por regra prática', M, 50, 9);
+  txt(hoje, W - M, 50, 9, false, 'r');
+  y = 64;
+
+  secao('IDENTIFICAÇÃO');
+  pares([['Local', S.local], ['Ambiente', S.ambiente], ['Uso do prédio', S.uso === 'coletivo' ? 'Coletivo' : 'Residencial'], ['Data', hoje]]);
+
+  secao('PARÂMETROS');
+  pares([['Área', fmt(+S.area, 1) + ' m²'], ['Sol', S.sol === 'com' ? 'Sol direto à tarde / telhado sem forro' : 'Sem sol direto / sol da manhã'],
+         ['Pessoas', fmt(+S.pessoas)], ['Aparelhos', fmt(+S.aparelhos)], ['Pé-direito', fmt(+S.pd, 2) + ' m']]);
+
+  secao('RESULTADO');
+  const bw = (W - 2 * M - 12) / 2;
+  const lEq = quebrar(r.sug.txt, 11.5, true, bw - 20), lFo = quebrar(folgaTxt(r), 8, false, bw - 20);
+  const hBox = Math.max(68, 40 + lEq.length * 13 + lFo.length * 10);
+  fill('#f1f5f9'); ret(M, y + 4, bw, hBox);
+  fill('#64748b'); txt('CARGA ESTIMADA', M + 10, y + 18, 7, true);
+  fill('#0f172a'); txt(fmt(r.tot) + ' BTU/h', M + 10, y + 40, 18, true);
+  fill('#64748b'); txt(fmt(r.tot / 12000, 2) + ' TR', M + 10, y + 54, 9);
+  fill('#0f172a'); ret(M + bw + 12, y + 4, bw, hBox);
+  fill('#a5b4fc'); txt('EQUIPAMENTO SUGERIDO', M + bw + 22, y + 18, 7, true);
+  fill('#67e8f9'); lEq.forEach((l, j) => txt(l, M + bw + 22, y + 34 + j * 13, 11.5, true));
+  fill('#e2e8f0'); lFo.forEach((l, j) => txt(l, M + bw + 22, y + 34 + lEq.length * 13 + 2 + j * 10, 8));
+  y += hBox + 8;
+
+  secao('COMPOSIÇÃO DA CARGA');
+  fill('#f1f5f9'); ret(M, y + 2, W - 2 * M, 16);
+  fill('#334155'); txt('Parcela', M + 6, y + 13, 8, true); txt('BTU/h', W - M - 70, y + 13, 8, true, 'r'); txt('%', W - M - 6, y + 13, 8, true, 'r');
+  y += 18;
+  r.itens.forEach(([k, v], i) => {
+    fill(CORES[i]); ret(M + 6, y + 5, 7, 7);
+    fill('#0f172a'); txt(k, M + 19, y + 12, 9); txt(fmt(v), W - M - 70, y + 12, 9, false, 'r'); txt(fmt(r.tot ? v / r.tot * 100 : 0, 1), W - M - 6, y + 12, 9, false, 'r');
+    stroke('#e2e8f0'); ops.push('0.5 w'); linha(M, y + 16, W - M, y + 16);
+    y += 16;
+  });
+  fill('#0f172a'); txt('Total', M + 19, y + 13, 9, true); txt(fmt(r.tot), W - M - 70, y + 13, 9, true, 'r'); txt('100,0', W - M - 6, y + 13, 9, true, 'r');
+  y += 16;
+
+  const [cor, tit, tx] = pmoc(r.sug.cap);
+  const corPM = {verde:['#ecfdf5','#065f46'], azul:['#eff6ff','#1e3a8a'], amarelo:['#fffbeb','#92400e']}[cor];
+  const lpm = quebrar(tx, 8.5, false, W - 2 * M - 20);
+  y += 12;
+  fill(corPM[0]); ret(M, y, W - 2 * M, 22 + lpm.length * 11.5);
+  fill(corPM[1]); txt(tit, M + 10, y + 14, 9.5, true);
+  lpm.forEach((l, j) => txt(l, M + 10, y + 27 + j * 11.5, 8.5));
+  y += 22 + lpm.length * 11.5;
+
+  secao('DIRETRIZES DE INSTALAÇÃO'); marcadores(DIRETRIZES);
+  secao('CRITÉRIOS ADOTADOS'); marcadores(CRITERIOS);
+  y += 8;
+  quebrar(NOTA, 8, false, W - 2 * M).forEach(l => { fill('#64748b'); txt(l, M, y + 10, 8); y += 11; });
+
+  fill('#94a3b8'); txt('Estimativa de Carga Térmica - ' + hoje, W / 2, H - 24, 7.5, false, 'c');
+
+  // Montagem do arquivo PDF
+  const cont = ops.join('\n');
+  const objs = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+    `<< /Length ${cont.length} >>\nstream\n${cont}\nendstream`
+  ];
+  let s = '%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';
+  const off = [];
+  objs.forEach((o, i) => { off.push(s.length); s += `${i + 1} 0 obj\n${o}\nendobj\n`; });
+  const xref = s.length;
+  s += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n` + off.map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('');
+  s += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+  const bytes = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) bytes[i] = s.charCodeAt(i) & 255;
+  const nome = ('Carga_Termica_' + [S.local, S.ambiente].filter(Boolean).join('_')).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w-]+/g, '_').replace(/_+$/, '') + '.pdf';
+  return new File([bytes], nome, {type:'application/pdf'});
+}
+
+function baixarPDF() {
+  const f = gerarPDF(), url = URL.createObjectURL(f), a = document.createElement('a');
+  a.href = url; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+function compartilharPDF() {
+  const f = gerarPDF();
+  navigator.share({files:[f], title:f.name}).catch(() => {});
+}
+
+document.querySelectorAll('[data-s]').forEach(el => el.value = S[el.dataset.s]);
+document.addEventListener('input', e => { const k = e.target.dataset.s; if (k) { S[k] = e.target.value; atualizar(); } });
+document.addEventListener('click', e => { if (e.target.id === 'pdf') baixarPDF(); if (e.target.id === 'share') compartilharPDF(); });
+atualizar();
+</script>
+<script>
+// App instalável/offline (só quando vem de um site; aberto como arquivo não faz nada)
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // Cache offline do app. Mudou algum arquivo: aumente o número da VERSAO e publique de novo.
-const VERSAO = 'carga-termica-v5';
+const VERSAO = 'carga-termica-v1';
 const ARQUIVOS = ['./', 'index.html', 'calculadora-ar-condicionado.html', 'manifest.webmanifest',
   'icone-192.png', 'icone-512.png', 'apple-touch-icon.png'];
 
